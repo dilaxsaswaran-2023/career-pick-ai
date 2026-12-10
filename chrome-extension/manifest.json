@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Local Job Finder",
+  "version": "2.0.0",
+  "description": "Search JobStreet and Foundit in your current Chrome profile and save vacancy details locally.",
+  "permissions": ["activeTab", "alarms", "scripting", "tabs"],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "https://sg.jobstreet.com/*",
+    "https://www.foundit.sg/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://sg.jobstreet.com/*", "https://www.foundit.sg/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "action": { "default_title": "Local Job Finder", "default_popup": "popup.html" }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "company": { "type": "string" },
+          "location": { "type": "string" },
+          "source": { "type": "string" },
+          "url": { "type": "string" },
+          "email": { "type": "string" },
+          "description": { "type": "string" }
+        },
+        "required": ["title", "company", "location", "source", "url", "email", "description"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["jobs"],
+  "additionalProperties": false
+}

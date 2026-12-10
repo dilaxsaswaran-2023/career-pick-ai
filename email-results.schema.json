@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "email": { "type": "string" },
+          "email_type": { "type": "string" },
+          "source_url": { "type": "string" }
+        },
+        "required": ["id", "email", "email_type", "source_url"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["contacts"],
+  "additionalProperties": false
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Job Finder</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/activity.css">
+</head>
+<body>
+  <aside class="rail">
+    <a class="brand" href="#vacancies"><span class="brand-mark">J</span><span>Job Finder<small>YOUR LOCAL WORKSPACE</small></span></a>
+    <nav aria-label="Main navigation"><button class="nav-item active" data-view="vacancies"><span class="nav-icon">▦</span>Vacancies<span class="nav-count" id="navCount">0</span></button><button class="nav-item" data-view="cvs"><span class="nav-icon">▤</span>CV library<span class="nav-count" id="cvCount">0</span></button><button class="nav-item" data-view="profile"><span class="nav-icon">◉</span>Your profile</button></nav>
+    <div class="rail-foot"><span class="local-dot"></span>Saved on this computer</div>
+  </aside>
+
+  <main>
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> <b id="crumbLabel">Vacancies</b></div><div class="today" id="today"></div></header>
+    <section id="vacancyView" class="view">
+      <div class="hero"><div><p class="eyebrow">A quieter way to job hunt</p><h1>Good roles,<br>kept in one place.</h1><p class="intro">Search Singapore software engineering openings, save the ones worth a closer look, and shape a cover letter around the real brief.</p></div><div class="search-stamp"><span class="stamp-ring">SG</span><span>Singapore<br>Software engineering</span></div></div>
+      <section class="search-panel" aria-label="Search jobs">
+        <div class="search-main"><div class="input-wrap"><label for="role">Role</label><input id="role" value="Software Engineer" autocomplete="off"></div><div class="input-wrap location-input"><label for="location">Location</label><input id="location" value="Singapore" autocomplete="off"></div><button id="openSearch" class="button primary">Search my Chrome accounts <span>↗</span></button></div>
+        <div class="search-sub"><span id="chromeState">Uses your existing Chrome sign-in. No password entry.</span><div><button id="emailRetry" class="text-button">Find missing contact emails</button><button id="codexToggle" class="text-button">Search with Codex <span>⌄</span></button></div></div>
+        <div id="searchStatus" class="codex-status" aria-live="polite"></div>
+        <div id="codexMenu" class="codex-menu" hidden><p>Codex can search public listings and save results here. Use the main search button for your logged-in Chrome accounts.</p><div class="codex-actions"><button class="button dark" id="newCodex">Start a new Codex search</button><button class="button light" id="currentCodex">Use this Codex session</button></div><label class="session-label" for="threadId">Session ID <span>(optional, prefilled when available)</span></label><input id="threadId" class="session-input" placeholder="Paste a Codex session ID"><div id="codexStatus" class="codex-status" aria-live="polite"></div></div>
+      </section>
+      <section class="activity-panel" aria-live="polite" aria-label="Search activity">
+        <div class="activity-head"><div><div class="activity-title"><span id="activityIndicator" class="activity-indicator"></span><h2>Search activity</h2><span id="activityState" class="activity-state">Ready</span></div><p id="activitySummary">Click Search my Chrome accounts to begin. Progress will appear here.</p></div><span id="activityUpdated" class="activity-updated">Waiting for a search</span></div>
+        <ol class="activity-steps" id="activitySteps">
+          <li data-step="0"><span class="step-mark">1</span><div><strong>Connect to Chrome</strong><small>Use the current signed-in profile</small></div><em>Waiting</em></li>
+          <li data-step="1"><span class="step-mark">2</span><div><strong>Search JobStreet</strong><small>Open Singapore software engineer results</small></div><em>Waiting</em></li>
+          <li data-step="2"><span class="step-mark">3</span><div><strong>Search Foundit</strong><small>Open the matching results in Chrome</small></div><em>Waiting</em></li>
+          <li data-step="3"><span class="step-mark">4</span><div><strong>Save vacancy details</strong><small>Read up to four job pages per site</small></div><em>Waiting</em></li>
+          <li data-step="4"><span class="step-mark">5</span><div><strong>Find contact emails</strong><small>Search public career and recruiter pages when needed</small></div><em>Waiting</em></li>
+        </ol>
+        <div class="activity-log-wrap"><strong>Recent activity</strong><ol id="activityLog" class="activity-log"><li>App ready. Saved jobs and weekly CSVs are on this computer.</li></ol></div>
+      </section>
+      <div class="stats"><div><strong id="totalCount">0</strong><span>saved vacancies</span></div><div><strong id="weekCount">0</strong><span>saved this week</span></div><div><strong id="contactCount">0</strong><span>with a contact email</span></div><div class="stats-note">Your collection stays in<br><b>weekly CSV files</b> on this device.</div></div>
+      <div class="list-heading"><div><h2>Your shortlist</h2><p>New finds are grouped by the week you saved them.</p></div><div class="list-tools"><label class="sr-only" for="filter">Filter vacancies</label><input id="filter" placeholder="Filter title or company"><span id="visibleCount">0 roles</span></div></div>
+      <div id="jobList" class="job-list"><div class="empty-state"><div class="empty-icon">⌕</div><h3>Start with a search</h3><p>Open the JobStreet and Foundit results in Chrome, then use the Job Finder extension to save vacancies here.</p></div></div>
+      <footer class="footnote">The app captures listing details from your Chrome session, then searches public employer and recruiter pages for missing contact emails. Check every result before contacting or applying.</footer>
+    </section>
+    <section id="profileView" class="view" hidden>
+      <div class="profile-intro"><p class="eyebrow">Personal details</p><h1>Make every letter<br>sound like you.</h1><p class="intro">Add a few details once. Drafts will use the job description to pick relevant skills, and you can edit every line before using it.</p></div>
+      <form id="profileForm" class="profile-form"><div class="form-grid"><label>Your name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" autocomplete="email"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label><label>Years and type of experience<textarea name="experience" rows="2" placeholder="e.g. 5 years building backend services"></textarea></label><label class="wide">Skills, separated by commas<textarea name="skills" rows="3" placeholder="e.g. Java, Python, React, AWS"></textarea></label><label class="wide">A project or achievement to mention<textarea name="highlights" rows="3" placeholder="A result you are proud of, in your own words"></textarea></label></div><div class="form-actions"><span id="profileStatus" aria-live="polite"></span><button type="submit" class="button primary">Save profile</button></div></form>
+    </section>
+    <section id="cvView" class="view" hidden>
+      <div class="profile-intro"><p class="eyebrow">Your source documents</p><h1>CVs, ready to tailor.</h1><p class="intro">Keep multiple full LaTeX CVs here. Choose one from a vacancy to create a cover letter or ask Codex to tailor the CV to that job description.</p></div>
+      <div class="cv-workspace"><aside class="cv-sidebar"><div class="cv-sidebar-head"><h2>Saved CVs</h2><button id="newCv" class="text-button">+ Add CV</button></div><div id="cvList" class="cv-list"></div></aside><section class="cv-editor"><div class="cv-editor-top"><div><label for="cvName">CV name</label><input id="cvName" placeholder="e.g. Backend engineering CV"></div><div class="cv-editor-actions"><button id="deleteCv" class="button danger" disabled>Delete</button><button id="saveCv" class="button primary">Save CV</button></div></div><label class="latex-label" for="cvLatex">Complete LaTeX source</label><textarea id="cvLatex" class="latex-editor" spellcheck="false" placeholder="Paste the complete LaTeX source for this CV here, from \\documentclass through \\end{document}."></textarea><div class="cv-editor-foot"><span id="cvStatus" aria-live="polite">CVs stay in a local JSON file on this computer.</span><span id="latexCount">0 characters</span></div></section></div>
+    </section>
+  </main>
+  <dialog id="jobDialog" class="job-dialog"><div class="drawer-head"><span class="drawer-kicker">VACANCY DETAILS</span><button class="close-dialog" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
